@@ -1,0 +1,32 @@
+{
+  "manifest_version": 3,
+  "name": "방피셜 - 인테리어 시뮬레이터",
+  "version": "1.0.0",
+  "description": "이커머스에서 가구를 수집하고, 내 방 사진에 AI로 배치 시뮬레이션",
+  "permissions": ["sidePanel", "storage", "unlimitedStorage", "activeTab", "contextMenus"],
+  "side_panel": {
+    "default_path": "sidepanel/index.html"
+  },
+  "background": {
+    "service_worker": "src/service-worker.js",
+    "type": "module"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "*://*.ohou.se/*",
+        "*://*.coupang.com/*",
+        "*://*.ikea.com/*"
+      ],
+      "js": ["src/content-script.js"]
+    }
+  ],
+  "action": {
+    "default_title": "방피셜 열기"
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  }
+}
